@@ -16,19 +16,40 @@ function parseBody(req) {
   return {};
 }
 function requireDb() {
-  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) throw fail('Database is not configured yet.', 503);
+  for (const key of ['SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'CONTROL_CENTER_API_SECRET']) {
+    if (!process.env[key]) throw fail('Database backend is not configured: ' + key, 503);
+  }
 }
-async function db(path, options) {
+async function db(path, options = {}) {
   requireDb();
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const response = await fetch(process.env.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/' + path, {
-    ...options,
-    headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', ...(options && options.headers ? options.headers : {}) }
+  const method = String(options.method || 'GET').toUpperCase();
+  let body;
+  if (typeof options.body === 'string' && options.body.length) {
+    try { body = JSON.parse(options.body); } catch { throw fail('Invalid internal database payload.', 500); }
+  } else if (options.body && typeof options.body === 'object') {
+    body = options.body;
+  }
+  const prefer = options.headers && options.headers.Prefer ? options.headers.Prefer : '';
+  const base = process.env.SUPABASE_URL.replace(/\/$/, '');
+  const response = await fetch(base + '/functions/v1/cc-db-proxy', {
+    method: 'POST',
+    headers: {
+      apikey: process.env.SUPABASE_PUBLISHABLE_KEY,
+      Authorization: 'Bearer ' + process.env.CONTROL_CENTER_API_SECRET,
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store'
+    },
+    body: JSON.stringify({ path, method, body, prefer })
   });
   const text = await response.text();
   let payload = null;
-  if (text) { try { payload = JSON.parse(text); } catch { payload = { message: 'Invalid database response.' }; } }
-  if (!response.ok) throw fail(payload && payload.message ? payload.message : 'Database request failed.', response.status >= 500 ? 503 : 400);
+  if (text) {
+    try { payload = JSON.parse(text); } catch { payload = { message: 'Invalid database response.' }; }
+  }
+  if (!response.ok) {
+    const message = payload && (payload.message || payload.error) ? (payload.message || payload.error) : 'Database request failed.';
+    throw fail(message, response.status >= 500 ? 503 : response.status);
+  }
   return payload;
 }
 function encryptionKey() {
@@ -226,7 +247,10 @@ async function runCron(req, res, type) {
   try {
     const snapshot = await collectDashboard();
     const report = await makeReport(type, snapshot);
-    return json(res, 200, { ok: true, report });
+    let weeklyReport = null;
+    const tokyoWeekday = new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Tokyo', weekday: 'short' });
+    if (type === 'daily' && tokyoWeekday === 'Mon') weeklyReport = await makeReport('weekly', snapshot);
+    return json(res, 200, { ok: true, report, weeklyReport });
   } catch (error) { return json(res, error.status || 500, { error: error.message || 'Scheduled report failed.' }); }
 }
 module.exports = { json, fail, parseBody, db, encrypt, decrypt, readConnections, saveConnection, deleteConnection, testConnection, collectDashboard, makeReport, runCron };
