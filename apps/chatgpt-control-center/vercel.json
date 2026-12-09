@@ -1,7 +1,6 @@
 {
   "crons": [
-    { "path": "/api/cron/daily", "schedule": "5 15 * * *" },
-    { "path": "/api/cron/weekly", "schedule": "0 0 * * 1" }
+    { "path": "/api/cron/daily", "schedule": "5 15 * * *" }
   ],
   "headers": [
     { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }] }
