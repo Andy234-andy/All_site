@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d17">
+<meta name="description" content="ChatGPT Control Center — AI usage, repository activity, deployments, tasks, and reports.">
+<title>ChatGPT Control Center</title>
+<style>
+:root{color-scheme:dark;--bg:#080d17;--panel:#101827;--panel2:#131f31;--line:#263449;--muted:#8da0b8;--text:#edf4ff;--cyan:#67d9f5;--green:#63dfad;--amber:#f6c66a;--red:#ff8585;--blue:#83aaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 520px at 70% -10%,#1a3150 0%,transparent 65%),var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1500px;margin:auto;padding:24px 28px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:27px}.brand{display:flex;gap:13px;align-items:center}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#8de8fa,#5e83ff);display:grid;place-items:center;color:#08111f;font-weight:900;font-size:20px;box-shadow:0 8px 28px #4eabdc35}.brand h1{font-size:16px;letter-spacing:.02em;margin:0}.brand p{color:var(--muted);margin:2px 0 0;font-size:10px;letter-spacing:.14em}.topright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{display:inline-flex;gap:7px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:#b7c8dd;font-size:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #63dfad80}.clock{font-variant-numeric:tabular-nums;color:#c3d2e5;font-size:12px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:18px 0 22px}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:.2em;font-weight:800}.hero h2{font-size:clamp(27px,4vw,40px);line-height:1.15;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #34455d;background:#18253a;color:#e8f2ff;border-radius:10px;padding:9px 13px;font-size:11px}.btn.primary{background:#d8f5ff;color:#071421;border-color:#d8f5ff;font-weight:800}.btn.danger{border-color:#713d49;color:#ffb5b5;background:#2a1821}.btn:disabled{opacity:.45;cursor:not-allowed}.btn:hover:not(:disabled){filter:brightness(1.12)}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.card{background:linear-gradient(160deg,#131e2e,#0f1725);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0;box-shadow:0 10px 32px #00000016}.klabel{display:flex;justify-content:space-between;gap:10px;color:#a9bad0;font-size:11px}.kvalue{font-size:25px;font-weight:750;letter-spacing:-.03em;margin:13px 0 4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kfoot{font-size:10px;color:var(--muted)}.tag{font-size:10px;padding:3px 7px;border-radius:6px;border:1px solid #34455c;color:#b7c8dd;white-space:nowrap}.tag.live{color:var(--green);border-color:#28694f;background:#123326}.tag.warn{color:var(--amber);border-color:#70572d;background:#302613}.tag.error{color:var(--red);border-color:#75404a;background:#341c25}.tag.off{color:#aebbd0;background:#1a2637}.main{grid-template-columns:1.45fr 1fr;margin-bottom:14px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.sectionhead h3{font-size:14px;margin:0}.sectionhead p{font-size:10px;color:var(--muted);margin:3px 0 0}.chart{height:185px;width:100%;display:block}.legend{display:flex;gap:16px;color:var(--muted);font-size:10px;margin-top:8px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:6px}.legend .muted:before{background:#64748b}.feed{display:flex;flex-direction:column;gap:0;max-height:325px;overflow:auto}.event{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid #202d40;align-items:start}.event:last-child{border:0}.eventdot{width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-top:6px}.event strong{display:block;font-size:11px;font-weight:650;overflow-wrap:anywhere}.event small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.event time{font-size:9px;color:#8da0b8;font-variant-numeric:tabular-nums;white-space:nowrap}.lower{grid-template-columns:1fr 1fr 1fr;margin-bottom:14px}.source{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #202d40}.source:last-child{border:0}.source b{font-size:11px;font-weight:600}.source small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.tasks{display:flex;flex-direction:column;gap:8px;max-height:290px;overflow:auto}.task{display:flex;gap:9px;align-items:flex-start;padding:10px;background:#111d2c;border:1px solid #243349;border-radius:10px}.task input{margin-top:3px;accent-color:#69d9f4}.tasklabel{flex:1;min-width:0;font-size:11px}.tasklabel small{display:block;color:var(--muted);margin-top:3px;font-size:9px}.task.done .tasklabel{text-decoration:line-through;color:#788aa2}.task button{background:none;border:0;color:#8294aa}.addrow{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.addrow input,.field input,.field textarea{width:100%;min-width:0;background:#0a1320;border:1px solid #2a3a51;border-radius:9px;padding:9px;color:var(--text);font-size:11px}.addrow input:first-child{grid-column:1/-1}.report{padding:11px 0;border-bottom:1px solid #202d40}.report:last-child{border:0}.report b{font-size:11px}.report small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.connections{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.provider{background:#111d2c;border:1px solid #243349;border-radius:13px;padding:14px}.provider h4{font-size:12px;margin:0}.provider p{color:var(--muted);font-size:10px;min-height:32px;margin:4px 0 10px}.field{margin:9px 0}.field label{display:block;color:#a9bad0;font-size:10px;margin-bottom:4px}.field input{font-size:11px}.field .help{font-size:9px;color:var(--muted);margin-top:4px}.provider .btn{width:100%;margin-top:7px}.provider-status{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:3px}.inline-actions{display:flex;gap:6px}.inline-actions .btn{width:auto;flex:1}.notice{border:1px solid #67532e;background:#2a2114;color:#f3d69a;padding:11px 13px;border-radius:11px;font-size:10px;margin:14px 0}.notice strong{color:#ffe6b6}.errorline{color:#ffaaaa;font-size:10px;min-height:16px;margin-top:6px}.subnote{color:var(--muted);font-size:10px}.empty{color:var(--muted);font-size:11px;padding:12px 0}.full{grid-column:1/-1}.footer{color:#71839a;font-size:10px;text-align:center;margin-top:20px}.loading{opacity:.65}.section-spacer{margin-top:16px}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.lower{grid-template-columns:1fr 1fr}.connections{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.shell{padding:17px 13px 40px}.top{align-items:flex-start}.topright{justify-content:flex-end}.hero{align-items:flex-start;flex-direction:column}.hero h2{font-size:29px}.kpis{gap:8px}.card{padding:13px}.kvalue{font-size:21px}.lower,.connections{grid-template-columns:1fr}.addrow{grid-template-columns:1fr}.addrow input:first-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+  <div class="brand"><div class="mark">C</div><div><h1>ChatGPT Control Center</h1><p>AI OPERATIONS OBSERVABILITY</p></div></div>
+  <div class="topright"><span class="pill"><i class="dot" id="systemDot"></i><span id="systemStatus">CHECKING</span></span><span class="clock" id="clock">--:--:-- JST</span></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">SYSTEM OVERVIEW / 01</div><h2>AI Activity Monitor</h2><p>OpenAI APIの利用量、GitHubの変更履歴、Vercelのデプロイ状況、タスクと定期レポートを一画面で管理する独立サイト。</p></div>
+  <div class="actions"><button class="btn" id="refresh">↻ 今すぐ同期</button><button class="btn primary" id="export">↓ レポート出力</button></div>
+</section>
+<div id="setupNotice" class="notice"><strong>セットアップ状態を確認中</strong><br>データベースと接続設定を確認しています。</div>
+<section class="grid kpis">
+  <div class="card"><div class="klabel">OpenAI API Cost <span class="tag off" id="openaiStatus">未接続</span></div><div class="kvalue" id="openaiCost">N/A</div><div class="kfoot" id="openaiMeta">API組織のUsage/Costsデータ</div></div>
+  <div class="card"><div class="klabel">API Tokens / 30d <span class="tag off" id="tokenStatus">未接続</span></div><div class="kvalue" id="tokenCount">N/A</div><div class="kfoot" id="tokenMeta">Input + Output tokens</div></div>
+  <div class="card"><div class="klabel">GitHub Commits <span class="tag off" id="githubStatus">未接続</span></div><div class="kvalue" id="commitCount">N/A</div><div class="kfoot" id="githubMeta">設定済みリポジトリの直近履歴</div></div>
+  <div class="card"><div class="klabel">Vercel Deployments <span class="tag off" id="vercelStatus">未接続</span></div><div class="kvalue" id="deploymentCount">N/A</div><div class="kfoot" id="vercelMeta">設定済みプロジェクトの最新履歴</div></div>
+</section>
+<section class="grid main">
+  <div class="card"><div class="sectionhead"><div><h3>API Cost Trend</h3><p>OpenAI組織Usage APIから取得した日別コスト。未接続時は推定値を表示しません。</p></div><span class="tag off" id="chartStatus">NO DATA</span></div><canvas id="chart" class="chart" aria-label="OpenAI API cost over the last 30 days"></canvas><div class="legend"><span>OpenAI API Cost</span><span class="muted">ChatGPTアプリ利用料ではありません</span></div></div>
+  <div class="card"><div class="sectionhead"><div><h3>Activity Stream</h3><p>GitHub commit と Vercel deployment</p></div><span class="tag off" id="activityStatus">WAITING</span></div><div class="feed" id="activity"><div class="empty">データソース接続後に履歴を表示します。</div></div></div>
+</section>
+<section class="grid lower">
+  <div class="card"><div class="sectionhead"><div><h3>Task Control</h3><p>クラウドDBで保存・複数端末同期</p></div><span class="tag off" id="taskStatus">DB未接続</span></div>
+    <div id="tasks" class="tasks"><div class="empty">データベースを接続するとタスクを利用できます。</div></div>
+    <div class="addrow"><input id="taskTitle" maxlength="120" placeholder="タスク名"><input id="taskAssignee" maxlength="80" placeholder="担当者（任意）"><input id="taskDue" type="datetime-local" aria-label="期限"><button class="btn primary" id="addTask">タスク追加</button></div><div class="errorline" id="taskError"></div>
+  </div>
+  <div class="card"><div class="sectionhead"><div><h3>Automated Reports</h3><p>日次・週次の自動生成レポート</p></div><span class="tag warn">Cron設定済み / DB待ち</span></div><div id="reports"><div class="empty">日次レポート：毎日 00:05 JST<br>週次レポート：毎週月曜日 09:00 JST<br>DB接続後、生成したレポートを保存します。</div></div></div>
+  <div class="card"><div class="sectionhead"><div><h3>Data Sources</h3><p>実際に取得できた状態のみ表示</p></div></div>
+    <div class="source"><div><b>OpenAI Platform Usage</b><small>Organization costs / completions usage</small></div><span class="tag off" id="sourceOpenAI">未接続</span></div>
+    <div class="source"><div><b>GitHub REST API</b><small>Repository commits / author / date</small></div><span class="tag off" id="sourceGitHub">未接続</span></div>
+    <div class="source"><div><b>Vercel REST API</b><small>Deployment state / environment / URL</small></div><span class="tag off" id="sourceVercel">未接続</span></div>
+    <div class="source"><div><b>Supabase Postgres</b><small>Tasks / credentials / snapshots / reports</small></div><span class="tag off" id="sourceDb">未接続</span></div>
+  </div>
+</section>
+<section class="card section-spacer">
+  <div class="sectionhead"><div><h3>Integration Settings</h3><p>認証情報はサーバー側で検証し、暗号化して保存します。フォーム入力値をブラウザのストレージには保存しません。</p></div><span class="tag">ENCRYPTED STORAGE</span></div>
+  <div class="grid connections">
+    <form class="provider" id="openaiForm">
+      <div class="provider-status"><h4>OpenAI API Usage</h4><span class="tag off" id="formOpenAIStatus">未接続</span></div>
+      <p>API組織のコスト・トークン利用状況を読み取り専用で取得します。</p>
+      <div class="field"><label for="openaiKey">OpenAI Admin API Key</label><input id="openaiKey" type="password" autocomplete="off" placeholder="Admin key を入力"></div>
+      <div class="field"><div class="help">Project API keyではなく、Organization Usage/Costsの読み取り権限を持つAdmin keyが必要です。</div></div>
+      <button class="btn primary" type="submit">検証して接続</button><div class="inline-actions"><button class="btn danger" type="button" data-disconnect="openai">切断</button></div><div class="errorline" id="openaiMessage"></div>
+    </form>
+    <form class="provider" id="githubForm">
+      <div class="provider-status"><h4>GitHub</h4><span class="tag off" id="formGitHubStatus">未接続</span></div>
+      <p>指定したリポジトリのコミット履歴を取得します。</p>
+      <div class="field"><label for="githubToken">Fine-grained Personal Access Token</label><input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_..."></div>
+      <div class="field"><label for="githubRepos">Repositories（owner/name、カンマ区切り）</label><input id="githubRepos" value="Andy234-andy/All_site, Andy234-andy/Tabegoro"><div class="help">選択したRepositoryのみ。Contents: read / Metadata: readを付与。</div></div>
+      <button class="btn primary" type="submit">検証して接続</button><div class="inline-actions"><button class="btn danger" type="button" data-disconnect="github">切断</button></div><div class="errorline" id="githubMessage"></div>
+    </form>
+    <form class="provider" id="vercelForm">
+      <div class="provider-status"><h4>Vercel</h4><span class="tag off" id="formVercelStatus">未接続</span></div>
+      <p>指定したチームのデプロイ履歴と状態を読み取ります。</p>
+      <div class="field"><label for="vercelToken">Vercel Access Token</label><input id="vercelToken" type="password" autocomplete="off" placeholder="Vercel token"></div>
+      <div class="field"><label for="vercelTeam">Team ID</label><input id="vercelTeam" value="team_P3M8E3nbMQHpjZoDDatiFO5I"></div>
+      <div class="field"><label for="vercelProjects">Project IDs（カンマ区切り）</label><input id="vercelProjects" value="prj_p8kHCTjcu3NR1xqH1inQCllMrZZp"></div>
+      <button class="btn primary" type="submit">検証して接続</button><div class="inline-actions"><button class="btn danger" type="button" data-disconnect="vercel">切断</button></div><div class="errorline" id="vercelMessage"></div>
+    </form>
+  </div>
+</section>
+<div class="notice"><strong>データ範囲とセキュリティ：</strong> OpenAIのOrganization Usage APIはChatGPTアプリの会話数・プラン残量・内部タスク・思考過程を取得しません。APIの費用・使用量はChatGPTアプリとは別の数字です。認証情報はTLS経由でサーバーに送信し、AES-256-GCMで暗号化して専用DBに保存する設計です。DB未接続中は接続情報を保存できません。秘密鍵はHTMLやJavaScriptに埋め込みません。</div>
+<footer class="footer">CHATGPT CONTROL CENTER · STANDALONE SERVICE · NOT PART OF TABEGORO</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let currentDashboard=null;
+let healthState=null;
+let reportData=[];
+function fmtNum(n){return Number(n||0).toLocaleString('ja-JP')}
+function fmtMoney(n,c){if(n===undefined||n===null||Number.isNaN(Number(n)))return 'N/A';return new Intl.NumberFormat('ja-JP',{style:'currency',currency:c||'USD',maximumFractionDigits:3}).format(Number(n))}
+function fmtDate(v){if(!v)return '';const d=new Date(v);return Number.isNaN(d.getTime())?'':d.toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+function setTag(id,status){
+ const el=$(id);if(!el)return;
+ const map={connected:['接続済み','live'],saved:['保存済み','live'],not_connected:['未接続','off'],error:['エラー','error'],needs_setup:['設定待ち','warn'],ready:['READY','live']};
+ const item=map[status]||[String(status||'不明'),'off'];el.textContent=item[0];el.className='tag '+item[1];
+}
+async function api(path,options){
+ const response=await fetch(path,{cache:'no-store',...options,headers:{'Content-Type':'application/json',...(options&&options.headers||{})}});
+ let body={};try{body=await response.json()}catch{}
+ if(!response.ok)throw new Error(body.error||('HTTP '+response.status));
+ return body;
+}
+function drawChart(buckets){
+ const canvas=$('chart'),ctx=canvas.getContext('2d'),ratio=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+ canvas.width=w*ratio;canvas.height=h*ratio;ctx.scale(ratio,ratio);ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='#25354a';ctx.lineWidth=1;
+ for(let i=0;i<4;i++){const y=12+(h-34)*i/3;ctx.beginPath();ctx.moveTo(31,y);ctx.lineTo(w-7,y);ctx.stroke()}
+ const rows=(buckets||[]).slice(-30);const values=rows.map(b=>(b.results||[]).reduce((sum,x)=>sum+Number((x.amount||{}).value||0),0));
+ const max=Math.max(0.01,...values),pts=values.map((v,i)=>({x:36+(w-52)*(rows.length<=1?0:i/(rows.length-1)),y:h-24-(h-54)*v/max}));
+ if(pts.length){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#67d9f5';ctx.lineWidth=2.4;ctx.stroke();ctx.lineTo(pts[pts.length-1].x,h-24);ctx.lineTo(pts[0].x,h-24);ctx.closePath();ctx.fillStyle='rgba(103,217,245,.1)';ctx.fill()}
+ ctx.fillStyle='#8194ac';ctx.font='10px sans-serif';ctx.textAlign='left';ctx.fillText(rows.length?'30日':'データなし',9,h-7);
+}
+function addEvent(parent,headline,detail,when,url){
+ const row=document.createElement('div');row.className='event';const dot=document.createElement('i');dot.className='eventdot';
+ const body=document.createElement('div');const strong=document.createElement('strong');strong.textContent=headline;const small=document.createElement('small');small.textContent=detail||'';body.append(strong,small);
+ if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='開く ↗';a.className='subnote';small.append(document.createTextNode(' · '),a)}
+ const time=document.createElement('time');time.textContent=fmtDate(when);row.append(dot,body,time);parent.append(row);
+}
+function renderActivity(d){
+ const root=$('activity');root.replaceChildren();let count=0;
+ for(const repo of (d.github_data&&d.github_data.repositories)||[]) for(const c of repo.commits||[]){addEvent(root,'GitHub · '+repo.repository,c.message,c.date,c.url);count++}
+ for(const dep of (d.vercel_data&&d.vercel_data.deployments)||[]){if(!dep.id)continue;addEvent(root,'Vercel · '+dep.name,dep.state+' / '+dep.target,dep.createdAt,dep.url);count++}
+ if(!count){const p=document.createElement('div');p.className='empty';p.textContent='接続済みデータの履歴はまだありません。';root.append(p)}
+ $('activityStatus').textContent=count+' EVENTS';$('activityStatus').className='tag '+(count?'live':'off');
+}
+function renderDashboard(d){
+ currentDashboard=d;
+ const o=d.openai_data||{},g=d.github_data||{},v=d.vercel_data||{};
+ setTag('openaiStatus',o.status);setTag('tokenStatus',o.status);setTag('githubStatus',g.status);setTag('vercelStatus',v.status);
+ setTag('sourceOpenAI',o.status);setTag('sourceGitHub',g.status);setTag('sourceVercel',v.status);setTag('sourceDb','ready');
+ setTag('chartStatus',o.status==='connected'?'LIVE DATA':'NO DATA');
+ $('openaiCost').textContent=o.status==='connected'?fmtMoney(o.totalCost,o.currency):'N/A';
+ $('openaiMeta').textContent=o.status==='connected'?'過去30日 / Organization Costs':'OpenAI Admin keyを接続してください';
+ $('tokenCount').textContent=o.status==='connected'?fmtNum(o.totalTokens):'N/A';
+ $('tokenMeta').textContent=o.status==='connected'?'Input '+fmtNum(o.inputTokens)+' / Output '+fmtNum(o.outputTokens):'過去30日のCompletions usage';
+ const repos=g.repositories||[];const commits=repos.reduce((sum,r)=>sum+(r.commits||[]).length,0);
+ $('commitCount').textContent=g.status==='connected'?fmtNum(commits):'N/A';
+ $('githubMeta').textContent=repos.length+' repositories';
+ const deps=(v.deployments||[]).filter(x=>x.id);$('deploymentCount').textContent=v.status==='connected'?fmtNum(deps.length):'N/A';
+ $('vercelMeta').textContent=deps.filter(x=>x.state==='READY').length+' READY / '+deps.filter(x=>x.state==='ERROR').length+' ERROR';
+ drawChart(o.costBuckets||[]);renderActivity(d);
+ const statuses=[o.status,g.status,v.status];const live=statuses.filter(s=>s==='connected').length;
+ $('systemStatus').textContent=live+' / 3 SOURCES CONNECTED';
+ $('systemDot').style.background=live===3?'#63dfad':live?'#f6c66a':'#ff8585';
+}
+function renderTasks(tasks){
+ const root=$('tasks');root.replaceChildren();setTag('taskStatus','connected');
+ if(!tasks.length){const p=document.createElement('div');p.className='empty';p.textContent='タスクはまだありません。';root.append(p);return}
+ for(const t of tasks){
+  const row=document.createElement('div');row.className='task'+(t.completed?' done':'');
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.completed;cb.addEventListener('change',async()=>{await api('/api/tasks?id='+encodeURIComponent(t.id),{method:'PATCH',body:JSON.stringify({completed:cb.checked})});loadTasks()});
+  const label=document.createElement('div');label.className='tasklabel';label.textContent=t.title;
+  const meta=document.createElement('small');meta.textContent=[t.assignee?'担当 '+t.assignee:'',t.due_at?'期限 '+fmtDate(t.due_at):'','優先度 '+(t.priority||2)].filter(Boolean).join(' · ');label.append(meta);
+  const del=document.createElement('button');del.textContent='×';del.title='削除';del.addEventListener('click',async()=>{if(!confirm('このタスクを削除しますか？'))return;await api('/api/tasks?id='+encodeURIComponent(t.id),{method:'DELETE'});loadTasks()});
+  row.append(cb,label,del);root.append(row);
+ }
+}
+async function loadTasks(){
+ try{const data=await api('/api/tasks');renderTasks(data.tasks||[]);$('taskError').textContent=''}
+ catch(e){setTag('taskStatus','error');$('taskError').textContent=e.message;$('tasks').textContent='DB接続後にクラウドタスクを利用できます。'}
+}
+async function loadReports(){
+ try{
+  const data=await api('/api/reports');reportData=data.reports||[];
+  const root=$('reports');root.replaceChildren();
+  if(!reportData.length){const p=document.createElement('div');p.className='empty';p.textContent='レポートはまだ生成されていません。日次・週次CronがDB接続後に保存します。';root.append(p);return}
+  for(const r of reportData){const item=document.createElement('div');item.className='report';const b=document.createElement('b');b.textContent=r.report_type==='weekly'?'Weekly report':'Daily report';const small=document.createElement('small');small.textContent=fmtDate(r.created_at)+' · '+(r.report_data&&r.report_data.githubCommitObservations||0)+' commit observations · '+(r.report_data&&r.report_data.vercelDeploymentObservations||0)+' deployment observations';item.append(b,small);root.append(item)}
+ }catch(e){$('reports').textContent='DB接続後にレポートが表示されます。'}
+}
+async function loadConnections(){
+ try{
+  const data=await api('/api/connections'),c=data.connections||{};
+  setTag('formOpenAIStatus',c.openai&&c.openai.status||'not_connected');
+  setTag('formGitHubStatus',c.github&&c.github.status||'not_connected');
+  setTag('formVercelStatus',c.vercel&&c.vercel.status||'not_connected');
+ }catch(e){['formOpenAIStatus','formGitHubStatus','formVercelStatus'].forEach(id=>setTag(id,'needs_setup'))}
+}
+async function loadHealth(){
+ try{
+  const h=await api('/api/health');healthState=h;setTag('sourceDb','ready');
+  $('setupNotice').innerHTML='<strong>Backend READY</strong><br>永続DB・暗号化キー・定期実行の環境変数が設定されています。接続設定から各APIを登録してください。';
+ }catch(e){
+  healthState=null;setTag('sourceDb','needs_setup');
+  $('setupNotice').innerHTML='<strong>Backend setup required</strong><br>専用DBとサーバー環境変数の設定が完了すると、タスク・接続情報・レポートがクラウド保存されます。現在は認証情報を保存しません。';
+ }
+}
+async function refreshAll(){
+ $('refresh').disabled=true;$('refresh').textContent='同期中…';
+ try{
+  const data=await api('/api/dashboard',{method:'POST',body:'{}'});renderDashboard(data);
+ }catch(e){
+  $('systemStatus').textContent='BACKEND SETUP REQUIRED';$('systemDot').style.background='#f6c66a';
+  $('setupNotice').innerHTML='<strong>同期できませんでした</strong><br>'+e.message+'。データベース設定後に再試行できます。';
+ }
+ await Promise.all([loadTasks(),loadReports(),loadConnections()]);
+ $('refresh').disabled=false;$('refresh').textContent='↻ 今すぐ同期';
+}
+async function handleConnection(event,provider){
+ event.preventDefault();const button=event.target.querySelector('button[type=submit]'),msg=$(provider+'Message');
+ button.disabled=true;button.textContent='検証中…';msg.textContent='';
+ let payload={provider};
+ if(provider==='openai')payload.adminKey=$('openaiKey').value.trim();
+ if(provider==='github'){payload.token=$('githubToken').value.trim();payload.repositories=$('githubRepos').value.split(',').map(s=>s.trim()).filter(Boolean)}
+ if(provider==='vercel'){payload.token=$('vercelToken').value.trim();payload.teamId=$('vercelTeam').value.trim();payload.projectIds=$('vercelProjects').value.split(',').map(s=>s.trim()).filter(Boolean)}
+ try{
+  const result=await api('/api/connections',{method:'POST',body:JSON.stringify(payload)});
+  msg.textContent='接続確認完了。認証情報はサーバーで暗号化保存されました。';
+  if(provider==='openai')$('openaiKey').value='';
+  if(provider==='github')$('githubToken').value='';
+  if(provider==='vercel')$('vercelToken').value='';
+  await loadConnections();await refreshAll();
+ }catch(e){msg.textContent=e.message}
+ finally{button.disabled=false;button.textContent='検証して接続'}
+}
+$('openaiForm').addEventListener('submit',e=>handleConnection(e,'openai'));
+$('githubForm').addEventListener('submit',e=>handleConnection(e,'github'));
+$('vercelForm').addEventListener('submit',e=>handleConnection(e,'vercel'));
+document.querySelectorAll('[data-disconnect]').forEach(button=>button.addEventListener('click',async()=>{
+ const provider=button.getAttribute('data-disconnect');
+ if(!confirm(provider+' connectionを切断しますか？'))return;
+ const msg=$(provider+'Message');msg.textContent='';
+ try{await api('/api/connections?provider='+provider,{method:'DELETE'});await loadConnections();await refreshAll()}
+ catch(e){msg.textContent=e.message}
+}));
+$('addTask').addEventListener('click',async()=>{
+ const title=$('taskTitle').value.trim();if(!title){$('taskError').textContent='タスク名を入力してください。';return}
+ try{
+  await api('/api/tasks',{method:'POST',body:JSON.stringify({title,assignee:$('taskAssignee').value.trim(),dueAt:$('taskDue').value||null,priority:2})});
+  $('taskTitle').value='';$('taskAssignee').value='';$('taskDue').value='';loadTasks();
+ }catch(e){$('taskError').textContent=e.message}
+});
+$('export').addEventListener('click',()=>{
+ const payload={generatedAt:new Date().toISOString(),dataScope:'OpenAI API organization usage, selected GitHub repositories, selected Vercel projects',dashboard:currentDashboard,reports:reportData};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='control-center-report.json';a.click();URL.revokeObjectURL(url);
+});
+$('refresh').addEventListener('click',refreshAll);
+function clock(){$('clock').textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())+' JST'}
+window.addEventListener('resize',()=>drawChart(currentDashboard&&currentDashboard.openai_data&&currentDashboard.openai_data.costBuckets||[]));
+clock();setInterval(clock,1000);
+Promise.all([loadHealth(),loadTasks(),loadReports(),loadConnections()]).then(()=>refreshAll());
+})();</script>
+</body></html>
